@@ -1,5 +1,6 @@
 #include <stdio.h>
-int main(){
+
+int d2p1(){
     FILE *fp;
     fp = fopen("input.txt", "r");
     char c = 'r';
@@ -128,6 +129,44 @@ int main(){
             }
         }
     }
-    printf("%d", distance);
+    return distance;
+}
+
+void d2p2(){
+    FILE *fp;
+    fp = fopen("input.txt", "r");
+    char C = 'r';
+    int distance = 0;
+    int colorCounter[6] = {0, 0, 0, 0, 0, 0};
+    char c;
+    while((c = getc(fp)) != EOF){
+        if(c == 'r'){
+            colorCounter[0] += 1;
+        }else if(c == 'o'){
+            colorCounter[1] += 1;
+        }else if(c == 'y'){
+            colorCounter[2] += 1;
+        }else if(c == 'g'){
+            colorCounter[3] += 1;
+        }else if(c == 'b'){
+            colorCounter[4] += 1;
+        }else if(c == 'v'){
+            colorCounter[5] += 1;
+        }
+    }
+    printf("R: %d\n", colorCounter[0]);
+    printf("O: %d\n", colorCounter[1]);
+    printf("Y: %d\n", colorCounter[2]);
+    printf("G: %d\n", colorCounter[3]);
+    printf("B: %d\n", colorCounter[4]);
+    printf("V: %d\n", colorCounter[5]);
+
+    //For Part 2 of the puzzle i just calculated for total distance using no of color in colors and subtracting and adding accordingly
+    //I used math 
+}
+int main(){
+    
+    printf("%d\n", d2p1());
+    d2p2();
     return 0;
 }
